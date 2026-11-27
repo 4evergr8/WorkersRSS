@@ -77,7 +77,7 @@ export default {
 
                 return new Response(result, {
                     headers: {
-                        "content-type": "application/xml; charset=utf-8",
+                        "content-type": "application/rss+xml; charset=utf-8",
                         ...corsHeaders
                     }
                 })
