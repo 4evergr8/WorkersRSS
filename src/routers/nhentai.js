@@ -304,6 +304,14 @@ export async function nhentai(
         const item of all
         ) {
 
+        if (
+            !item.tag_ids.includes(
+                CHINESE_TAG
+            )
+        ) {
+            continue;
+        }
+
 
         const japaneseTitle =
             cleanText(
@@ -331,29 +339,17 @@ export async function nhentai(
                 .toLowerCase();
 
 
-        const priority =
-            item.tag_ids.includes(CHINESE_TAG)
-                ? 2
-                : 1;
-
-
         const old =
             uniqueWorks.get(
                 uniqueId
             );
 
 
-        if (
-            !old ||
-            priority > old.priority
-        ) {
+        if (!old) {
 
             uniqueWorks.set(
                 uniqueId,
-                {
-                    priority,
-                    item
-                }
+                item
             );
 
         }
@@ -365,9 +361,6 @@ export async function nhentai(
         [
             ...uniqueWorks.values()
         ]
-            .map(
-                x => x.item
-            )
             .slice(0,500);
 
 
@@ -400,16 +393,6 @@ export async function nhentai(
 
             updated: now
         });
-
-    const hasChinese =
-        (tagIds = []) => {
-
-            return tagIds.includes(
-                CHINESE_TAG
-            );
-
-        };
-
 
     const works =
         new Map();
@@ -444,14 +427,6 @@ export async function nhentai(
                 .replace(/\s/g, "")
                 .replace(/\p{P}/gu, "")
                 .toLowerCase();
-
-
-        const priority =
-            hasChinese(
-                item.tag_ids
-            )
-                ? 2
-                : 1;
 
 
         let contentTitle = "";
@@ -614,17 +589,11 @@ export async function nhentai(
             );
 
 
-        if (
-            !old ||
-            priority > old.priority
-        ) {
+        if (!old) {
 
             works.set(
                 uniqueId,
-                {
-                    priority,
-                    item: feedItem
-                }
+                feedItem
             );
 
         }
@@ -633,11 +602,9 @@ export async function nhentai(
 
 
     for (
-        const {
-            item
-        }
+        const item
         of works.values()
-        ) {
+    ) {
 
         feed.addItem(item);
 
