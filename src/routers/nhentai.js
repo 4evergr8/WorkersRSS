@@ -364,11 +364,19 @@ export async function nhentai(
             .slice(0,500);
 
 
-    await saveCache(
-        env,
-        cacheKey,
-        all
-    );
+    if (
+        !cached ||
+        JSON.stringify(cached) !==
+        JSON.stringify(all)
+    ) {
+
+        await saveCache(
+            env,
+            cacheKey,
+            all
+        );
+
+    }
 
 
     const currentRssUrl =
